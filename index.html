@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat</title>
+
+  <!-- Laat andere sites deze pagina in een iframe insluiten (optioneel; verwijder als je dit niet wilt) -->
+  <meta http-equiv="Content-Security-Policy" content="frame-ancestors *">
+
+  <!-- Voorkom indexatie door zoekmachines (optioneel) -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: #6b7280;
+    }
+    .loading { opacity: .7; }
+  </style>
+</head>
+<body>
+  <div class="loading">Chat widget wordt geladen…</div>
+
+  <!-- Chatbase widget -->
+  <script>
+  (function(){
+    if(!window.chatbase || window.chatbase("getState") !== "initialized"){
+      window.chatbase = (...arguments) => {
+        if(!window.chatbase.q){ window.chatbase.q = [] }
+        window.chatbase.q.push(arguments)
+      };
+      window.chatbase = new Proxy(window.chatbase, {
+        get(target, prop){
+          if(prop === "q"){ return target.q }
+          return (...args) => target(prop, ...args)
+        }
+      })
+    }
+    const onLoad = function(){
+      const script = document.createElement("script");
+      script.src = "https://www.chatbase.co/embed.min.js";
+      script.id = "mC8gf6M7j7kUTB9zSvhKm";  // jouw Chatbase widget ID
+      script.domain = "www.chatbase.co";
+      document.body.appendChild(script);
+    };
+    if(document.readyState === "complete"){ onLoad() }
+    else { window.addEventListener("load", onLoad) }
+  })();
+  </script>
+  <noscript>Schakel JavaScript in om de chat te laden.</noscript>
+</body>
+</html>
